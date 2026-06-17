@@ -47,19 +47,14 @@ Construir uma solução de ponta a ponta que:
 │   ├── __init__.py
 │   ├── extract.py        # Extração dos dados via API do IBGE (com retry)
 │   ├── transform.py      # Normalização, conversão de tipos, metadados
-│   └── load.py           # Carga no MongoDB Atlas com upsert idempotente
+│   └── load.py           # Carga no MongoDB Atlas
 ├── main.py               # Orquestração Prefect (flows + tasks)
 ├── mcp_server.py         # Servidor MCP com 5 tools de consulta
 ├── app.py                # Interface Streamlit (chat em linguagem natural)
 ├── requirements.txt      # Dependências do projeto
-├── .env                  # Credenciais (NÃO versionar — ver .gitignore)
+├── .env                  # Credenciais
 └── README.md
 ```
-
-> ⚠️ **Importante:** os módulos `extract.py`, `transform.py` e `load.py` **precisam estar dentro da pasta `src/`** (com um arquivo `__init__.py`), pois `main.py` os importa via `from src.extract import Extract`. Manter esses arquivos na raiz fará o pipeline falhar com `ModuleNotFoundError`.
-
----
-
 ## 🔄 Arquitetura da Solução
 
 ### Pipeline ETL
@@ -131,8 +126,8 @@ Pergunta do usuário (Streamlit)
 
 ```bash
 # Clone o repositório
-git clone https://github.com/<seu-usuario>/<nome-do-repositorio>.git
-cd <nome-do-repositorio>
+git clone https://github.com/RedAkasha/ProjetoFinalIBGE
+cd <ProjetoFinalIBGE>
 
 # Crie e ative um ambiente virtual
 python -m venv .venv
@@ -156,9 +151,6 @@ DB_HOST=cluster0.xxxxxxx.mongodb.net
 # OpenAI (necessário apenas para app.py)
 OPENAI_API_KEY=sua_chave_openai
 ```
-
-> ⚠️ **Nunca** faça commit do arquivo `.env`. Garanta que ele esteja listado no `.gitignore`.
-
 ---
 
 ## ▶️ Como Executar o ETL
@@ -174,8 +166,6 @@ python main.py
 ```python
 from main import etl_ibge
 
-# Apenas Pernambuco e São Paulo, somente desocupação
-etl_ibge(ufs=["PE", "SP"], variaveis=["desocupacao"])
 ```
 
 ---
@@ -343,13 +333,13 @@ O modelo adotado (um documento por ponto) permite:
 
 ## 👥 Integrantes
 
-| Nome            | GitHub                                       |
-|-----------------|----------------------------------------------|
-| Filipe Oliveira | [@RedAkasha](https://github.com/RedAkasha)   |
-| Gibson Rocha    |                                              |
-| José Bruno      |                                              |
-| Kiara Ferreira  |                                              |
-| Vitor de Lima   |                                              |
+| Nome            |
+|-----------------|
+| Filipe Oliveira |
+| Gibson Rocha    |
+| José Bruno      |
+| Kiara Ferreira  |
+| Vitor de Lima   |
 
 ---
 
