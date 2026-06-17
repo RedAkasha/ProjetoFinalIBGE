@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ibge-pnad": {
+      "command": "C:\\Users\\fnava\\Documents\\2periodo\\ETL_IBGE\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\fnava\\Documents\\2periodo\\ETL_IBGE\\mcp_server.py"],
+      "env": {
+        "DB_USER": "seu_usuario_mongodb",
+        "DB_PASSWORD": "sua_senha_mongodb",
+        "DB_HOST": "cluster0.poqzkmx.mongodb.net"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Núcleo do pipeline ETL
+requests>=2.34.0
+python-dotenv>=1.2.0
+pymongo>=4.17.0
+
+# Orquestração
+prefect>=3.7.0
+
+# Servidor MCP e client de consumo das tools
+fastmcp>=3.4.0
+
+# Interface conversacional
+openai>=2.43.0
+streamlit>=1.58.0
