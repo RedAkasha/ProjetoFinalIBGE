@@ -52,9 +52,9 @@ def _get_client() -> MongoClient:
     """Cria (uma única vez) e retorna o MongoClient compartilhado."""
     global _client
     if _client is None:
-        user = os.getenv("DB_USER")
-        password = os.getenv("DB_PASSWORD")
-        host = os.getenv("DB_HOST")
+        user = os.getenv("DB_USER", "").strip()
+        password = os.getenv("DB_PASSWORD", "").strip()
+        host = os.getenv("DB_HOST", "").strip().rstrip("/")
 
         missing = [
             k for k, v in {"DB_USER": user, "DB_PASSWORD": password, "DB_HOST": host}.items()
@@ -67,7 +67,7 @@ def _get_client() -> MongoClient:
                 "bloco 'env' do claude_desktop_config.json."
             )
 
-        uri = f"mongodb+srv://{user}:{password}@{host}/"
+        uri = f"mongodb+srv://{user}:{password}@{host}/?retryWrites=true&w=majority"
         _client = MongoClient(
             uri,
             server_api=ServerApi("1"),
